@@ -1,6 +1,6 @@
 
-function generateId(): string{
-    return Math.random().toString(36).substring(2,9);
+function generateId(): string {
+    return Math.random().toString(36).substring(2, 9);
 }
 
 type Todo = {
@@ -11,11 +11,11 @@ type Todo = {
 
 let todos: Todo[] = [];
 
-let nextId =0;
+let nextId = 0;
 
 function addTodo(title: string): void {
     const newTodo: Todo = {
-        id: string,
+        id: generateId(),
         title,
         completed: false
     };
@@ -23,13 +23,13 @@ function addTodo(title: string): void {
 }
 
 function listTodos(): void {
-    console.log("Yout TODO List: ")
+    console.log("Your TODO List: ")
     todos.forEach(todo => {
-        console.log(`${todo.id}: ${todo.title} [${todo.completed ? " " : "❌"}]`);
+        console.log(`${todo.id}: ${todo.title} [${todo.completed ? "✅" : "❌"}]`);
     });
 }
 
-function toggleTodo(id: number): void {
+function toggleTodo(id: string): void {
     const todo = todos.find(t => t.id === id)
     if (todo) {
         todo.completed = !todo.completed;
@@ -38,7 +38,7 @@ function toggleTodo(id: number): void {
     }
 }
 
-function deleteTodo(id: number): void {
+function deleteTodo(id: string): void {
     const before = todos.length;
     todos = todos.filter(t => t.id !== id);
     if (before === todos.length) {
@@ -54,7 +54,7 @@ addTodo("Learn TypeScript");
 addTodo("Build a small project");
 listTodos();
 toggleTodo(todos[0]!.id);
-deleteTodo(todos[0]!.id);
+deleteTodo(todos[1]!.id);
 
 listTodos();
 
